@@ -266,9 +266,10 @@ class DataIndex:
 
     def __init__(self, data: Any = None):
         self.data = data if isinstance(data, Mapping) else {}
+        self.order_rows = self._table("orders")
         # 同时接受生产编号和客户订单号查询；原始 WIP 中应优先用生产编号作为排产主键。
         self.orders: dict[str, dict[str, Any]] = {}
-        for order_row in self._table("orders"):
+        for order_row in self.order_rows:
             for id_field in ("order_id", "production_id"):
                 key = as_text(get_field(order_row, id_field))
                 if key:
