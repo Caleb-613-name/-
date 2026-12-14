@@ -92,7 +92,7 @@ python -I -X utf8 tests/run_tests.py
 python -m unittest discover -s tests -v
 ```
 
-当前共 22 项测试，全部使用脱敏的小型示例数据，不读取企业原始表，也不依赖在线 AI、API Key 或第三方库。
+当前共 27 项测试，全部使用脱敏的小型示例数据，不读取企业原始表，也不依赖在线 AI、API Key 或第三方库。
 
 运行三个演示场景并在 `output/` 生成 JSON 报告和可用 Excel 打开的 CSV：
 
@@ -102,7 +102,9 @@ python -I -X utf8 demo_scenarios.py
 
 ## 与刘、谷的待对接事项
 
-1. 确认 `data_loader.py` 返回的表名和列名；当前校验器兼容 `orders/operations/machines/workers/skills` 及部分中文列名。
+真实在制品、工艺、设备和技能表的字段映射及未确认规则见 **[DATA_CONTRACT.md](DATA_CONTRACT.md)**。
+
+1. 确认 `data_loader.py` 返回的表名和列名；当前校验器兼容 `orders/operations/machines/workers/skills` 及部分中文列名。排产对象建议使用唯一的生产编号，避免同一客户订单下多个零件被误判为重复工序。
 2. 刘提交 `scheduler.py` 后，将他的设备、人员、空档查询函数包装为 `params["place_task"]`，替换当前临时贪心安置器。
 3. 谷的页面可先调用 `validate_schedule()` 展示问题列表；插单和故障按钮调用 `replan_schedule()`，失败时保留原计划。
 4. 所有时间统一为 ISO 8601 字符串；编号按文本处理。
